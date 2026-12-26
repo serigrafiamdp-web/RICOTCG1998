@@ -208,8 +208,8 @@ static void screen(const char *msg) {
     textcolor(COLOR_WHITE);line(0,3,"YOUR CREW");line(20,3,"RIVAL CREW");
     panel(0,4,&p[0].active,COLOR_LIGHTBLUE);
     panel(20,4,&p[1].active,COLOR_LIGHTRED);
-    textcolor(COLOR_GRAY3);gotoxy(0,10);cprintf("RES: %-12s",p[0].reserve.id==NONE?"EMPTY":cards[p[0].reserve.id].name);
-    gotoxy(20,10);cprintf("RES: %s",p[1].reserve.id==NONE?"EMPTY":cards[p[1].reserve.id].name);
+    textcolor(COLOR_GRAY3);gotoxy(0,10);cprintf("RES: %-12s",p[0].reserve.id==NONE?(const char *)"EMPTY":cards[p[0].reserve.id].name);
+    gotoxy(20,10);cprintf("RES: %s",p[1].reserve.id==NONE?(const char *)"EMPTY":cards[p[1].reserve.id].name);
     textcolor(COLOR_WHITE);
     gotoxy(0,11);cprintf("HAND:%u  DECK:%u",(unsigned)p[0].h,(unsigned)p[0].n);
     for(i=0;i<p[0].h;++i) {
