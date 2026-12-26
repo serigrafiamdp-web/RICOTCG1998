@@ -1,0 +1,25 @@
+name: C64 build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install C64 compiler
+        run: sudo apt-get update && sudo apt-get install -y cc65
+      - name: Test duel engine
+        run: |
+          gcc -std=c89 -Wall -Wextra -pedantic -DHOST_TEST src/ricotcg.c -o /tmp/ricotcg-test
+          /tmp/ricotcg-test
+      - name: Build C64 PRG
+        run: |
+          mkdir -p dist
+          cl65 -t c64 -Oirs -o dist/RICOTCG_TEST01.PRG src/ricotcg.c
+          ls -l dist/RICOTCG_TEST01.PRG
+      - name: Upload playable program
+        uses: actions/upload-artifact@v4
+        with:
+          name: RICOTCG_TEST01
+          path: dist/RICOTCG_TEST01.PRG
